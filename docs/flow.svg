@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1649" viewBox="0 0 480 1649" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, sans-serif" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">How HaploTile works</title>
+<desc id="figure-description">HaploTile, variantcalling: 13 stages of the default run, with code evidence.</desc>
+<rect x="0.5" y="0.5" width="479" height="1648" fill="#ffffff" stroke="#d5dde1" rx="8"/>
+<text x="16" y="29.4" font-size="15" fill="#202c3a" font-weight="600">HaploTile</text>
+<text x="16" y="49.32" font-size="12" fill="#56657a">variantcalling · default run as benchmarked</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#56657a"/></marker></defs>
+<path d="M240,243 V255 H124 V267" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,243 V255 H356 V267" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M124,371 V383 H240 V395" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M356,371 V383 H240 V395" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,484 V508" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,597 V621" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,710 V734" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,841 V865" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,954 V978" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1067 V1091" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1180 V1204" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1293 V1317" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1424 V1448" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1537 V1561" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M125,112 V136" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="alignments"/>
+<path d="M355,112 V136" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="reference"/>
+<g data-stage="select_reads">
+<rect x="16" y="136" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="155.96" font-size="11" fill="#56657a" font-weight="600">Read and base quality</text>
+<text x="28" y="178.04" font-size="14" fill="#202c3a" font-weight="600">Load and filter alignments</text>
+<text x="28" y="198.32" font-size="12" fill="#56657a">Load chr20 and platform; filter flags and reads &lt;20 bp; rescue Illumina</text>
+<text x="28" y="213.32" font-size="12" fill="#56657a">mates, then remove MAPQ 0.</text>
+<text x="28" y="227.96" font-size="11" fill="#56657a">Drops: ineligible or MAPQ-zero reads</text>
+</g>
+<g data-stage="rescue_clips">
+<rect x="16" y="267" width="216" height="104" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="286.96" font-size="11" fill="#56657a" font-weight="600">If Illumina</text>
+<text x="28" y="309.04" font-size="14" fill="#202c3a" font-weight="600">Rescue soft clips</text>
+<text x="28" y="329.32" font-size="12" fill="#56657a">Use 15 bp seeds to turn</text>
+<text x="28" y="344.32" font-size="12" fill="#56657a">18–120 bp clips into</text>
+<text x="28" y="359.32" font-size="12" fill="#56657a">match-gap-match alignments.</text>
+</g>
+<g data-stage="calibrate_runs">
+<rect x="248" y="267" width="216" height="104" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="260" y="286.96" font-size="11" fill="#56657a" font-weight="600">Read likelihood · If ONT</text>
+<text x="260" y="309.04" font-size="14" fill="#202c3a" font-weight="600">Fit run-length errors</text>
+<text x="260" y="329.32" font-size="12" fill="#56657a">Smooth 3–70 bp runs; shrink</text>
+<text x="260" y="344.32" font-size="12" fill="#56657a">errors toward a fitted</text>
+<text x="260" y="359.32" font-size="12" fill="#56657a">difference of Poisson counts.</text>
+</g>
+<g data-stage="pileup">
+<rect x="16" y="395" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="414.96" font-size="11" fill="#56657a" font-weight="600">Representation and merging</text>
+<text x="28" y="437.04" font-size="14" fill="#202c3a" font-weight="600">Pile up and left-align edits</text>
+<text x="28" y="457.32" font-size="12" fill="#56657a">Tile 100 kb with 2,100 bp flanks; tally bases, normalize ≤100 bp gaps</text>
+<text x="28" y="472.32" font-size="12" fill="#56657a">and Illumina composite edits.</text>
+</g>
+<g data-stage="snp_genotypes">
+<rect x="16" y="508" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="527.96" font-size="11" fill="#56657a" font-weight="600">Read likelihood · Genotype model</text>
+<text x="28" y="550.04" font-size="14" fill="#202c3a" font-weight="600">Call SNP genotypes</text>
+<text x="28" y="570.32" font-size="12" fill="#56657a">Score diploid base pairs with base/MAPQ errors and priors; require</text>
+<text x="28" y="585.32" font-size="12" fill="#56657a">QUAL 10–15 and passing strand tests.</text>
+</g>
+<g data-stage="candidate_events">
+<rect x="16" y="621" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="640.96" font-size="11" fill="#56657a" font-weight="600">Candidate discovery</text>
+<text x="28" y="663.04" font-size="14" fill="#202c3a" font-weight="600">Select indel candidates</text>
+<text x="28" y="683.32" font-size="12" fill="#56657a">Require 2 reads at 3.5 % (ONT 8 %); allow 1 at 1.5 % near ≥2 SNPs or</text>
+<text x="28" y="698.32" font-size="12" fill="#56657a">at Illumina depth ≤15.</text>
+</g>
+<g data-stage="run_genotypes">
+<rect x="16" y="734" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="753.96" font-size="11" fill="#56657a" font-weight="600">If ONT homopolymer indels</text>
+<text x="28" y="776.04" font-size="14" fill="#202c3a" font-weight="600">Call homopolymer genotypes</text>
+<text x="28" y="796.32" font-size="12" fill="#56657a">Compare diploid run lengths using learned errors; require 4 read</text>
+<text x="28" y="811.32" font-size="12" fill="#56657a">names, QUAL ≥4 and passing strand tests.</text>
+<text x="28" y="825.96" font-size="11" fill="#56657a">Drops: rejected run-length calls</text>
+</g>
+<g data-stage="haplotypes">
+<rect x="16" y="865" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="884.96" font-size="11" fill="#56657a" font-weight="600">If gap clusters</text>
+<text x="28" y="907.04" font-size="14" fill="#202c3a" font-weight="600">Build candidate haplotypes</text>
+<text x="28" y="927.32" font-size="12" fill="#56657a">Link edits within 35 bp; keep ≤14 events and ≤128 compatible</text>
+<text x="28" y="942.32" font-size="12" fill="#56657a">subsets, then merge identical haplotypes.</text>
+</g>
+<g data-stage="realignment">
+<rect x="16" y="978" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="997.96" font-size="11" fill="#56657a" font-weight="600">Local haplotype construction · If gaps</text>
+<text x="28" y="1020.04" font-size="14" fill="#202c3a" font-weight="600">Realign covered read segments</text>
+<text x="28" y="1040.32" font-size="12" fill="#56657a">Apply only covered edits; use banded global affine-gap alignment, then</text>
+<text x="28" y="1055.32" font-size="12" fill="#56657a">mix scores with mapping error.</text>
+</g>
+<g data-stage="limit_evidence">
+<rect x="16" y="1091" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1110.96" font-size="11" fill="#56657a" font-weight="600">Read and base quality · If gap clusters</text>
+<text x="28" y="1133.04" font-size="14" fill="#202c3a" font-weight="600">Cap distinct read evidence</text>
+<text x="28" y="1153.32" font-size="12" fill="#56657a">Keep one score vector per read name, preferring MAPQ then</text>
+<text x="28" y="1168.32" font-size="12" fill="#56657a">discrimination; stop at 200 names.</text>
+</g>
+<g data-stage="haplotype_genotypes">
+<rect x="16" y="1204" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1223.96" font-size="11" fill="#56657a" font-weight="600">Genotype model · If gap clusters</text>
+<text x="28" y="1246.04" font-size="14" fill="#202c3a" font-weight="600">Infer diploid haplotypes</text>
+<text x="28" y="1266.32" font-size="12" fill="#56657a">Score all haplotype pairs with 1:1 read mixtures and event-cost priors;</text>
+<text x="28" y="1281.32" font-size="12" fill="#56657a">derive event dosage, QUAL and GQ.</text>
+</g>
+<g data-stage="filter_events">
+<rect x="16" y="1317" width="448" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<rect x="28" y="1329" width="8" height="8" transform="rotate(45 32 1333)" fill="#D55E00"/>
+<text x="40" y="1336.96" font-size="11" fill="#56657a" font-weight="600">Variant filtering · If gap clusters</text>
+<text x="28" y="1359.04" font-size="14" fill="#202c3a" font-weight="600">Filter selected events</text>
+<text x="28" y="1379.32" font-size="12" fill="#56657a">Require QUAL ≥8 and 2 assigned reads; test one-strand support at</text>
+<text x="28" y="1394.32" font-size="12" fill="#56657a">p&lt;0.0003 if both alleles have ≥5.</text>
+<text x="28" y="1408.96" font-size="11" fill="#56657a">Drops: indels failing any call filter</text>
+</g>
+<g data-stage="resolve_output">
+<rect x="16" y="1448" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1467.96" font-size="11" fill="#56657a" font-weight="600">Representation and merging</text>
+<text x="28" y="1490.04" font-size="14" fill="#202c3a" font-weight="600">Resolve alleles and write VCF</text>
+<text x="28" y="1510.32" font-size="12" fill="#56657a">Compose distinct alleles; trim padding, reconcile SNPs and long-read</text>
+<text x="28" y="1525.32" font-size="12" fill="#56657a">genotypes; sort and write VCF.</text>
+</g>
+<g data-input="alignments">
+<rect x="16" y="64" width="218" height="48" fill="#edf2f3" rx="6"/>
+<text x="125" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Aligned reads</text>
+<text x="125" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">BAM</text>
+</g>
+<g data-input="reference">
+<rect x="246" y="64" width="218" height="48" fill="#edf2f3" rx="6"/>
+<text x="355" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Reference</text>
+<text x="355" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">FASTA</text>
+</g>
+<g>
+<rect x="16" y="1561" width="448" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>
+<text x="240" y="1581.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Variant calls</text>
+<text x="240" y="1598.96" font-size="11" fill="#56657a" text-anchor="middle">VCF v4.2; diploid GT, GQ, DP, AD</text>
+</g>
+<rect x="16" y="1627" width="8" height="8" transform="rotate(45 20 1631)" fill="#D55E00"/>
+<text x="30" y="1634.96" font-size="11" fill="#56657a">step uses a method outside the reference library (figure 2)</text>
+</svg>

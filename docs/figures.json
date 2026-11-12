@@ -1,0 +1,27 @@
+{
+  "flow_has_accent_key": true,
+  "flow_stage_count": 13,
+  "flow_stage_titles": [
+    "Load and filter alignments",
+    "Rescue soft clips",
+    "Fit run-length errors",
+    "Pile up and left-align edits",
+    "Call SNP genotypes",
+    "Select indel candidates",
+    "Call homopolymer genotypes",
+    "Build candidate haplotypes",
+    "Realign covered read segments",
+    "Cap distinct read evidence",
+    "Infer diploid haplotypes",
+    "Filter selected events",
+    "Resolve alleles and write VCF"
+  ],
+  "tool": "HaploTile",
+  "category": "variantcalling",
+  "ontology_task": "variantcalling",
+  "feed_date": "2026-11-11",
+  "ontology_row_count": 32,
+  "tool_method_count": 14,
+  "ontology_outside_count": 1,
+  "ontology_alt": "HaploTile ranks 6 of 16 in variantcalling (Combined 83.2, SOTA baseline 81.4). It uses 14 ontology methods; 1 is outside the reference library (1 published in field)."
+}
