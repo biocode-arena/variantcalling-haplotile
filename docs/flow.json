@@ -626,7 +626,7 @@
     {
       "id": "limit_evidence",
       "title": "Cap distinct read evidence",
-      "detail": "Keep one score vector per read name, preferring MAPQ then discrimination; stop at 200 names.",
+      "detail": "Keep one score vector per read name, preferring higher MAPQ then wider score range; stop at 200 names.",
       "methods": [
         "read_and_base_quality/read_selection/coverage_downsampling"
       ],

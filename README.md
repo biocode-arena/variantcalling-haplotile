@@ -22,14 +22,12 @@ Rank 6 of 16 in the variantcalling Software Ranking, feed of 2026-11-11.
 
 *Figure 1. How HaploTile works. Steps of the default run in the benchmark, summarised by an LLM from the benchmarked source, each anchored to code lines. Tags name the ontology slot. ◆ step uses a method outside the reference library (figure 2).*
 
-A Python launcher decompresses the BAM and streams it to a C++ caller, which reads the platform from the first read-group PL tag.
-Illumina clipped read ends are realigned across one gap of up to 100 bases when a 15-base seed supports it.
-In 100 kb tiles, the caller piles up bases and collects left-normalized CIGAR indels and compound events from nearby mismatches and gaps.
-Each SNP gets a diploid genotype likelihood from per-base error, a mapping-error mixture, platform error floors and a strand-balance test.
-Nearby events form clusters, and haplotypes built from compatible subsets are scored per read with a quality-aware banded affine alignment.
-All diploid haplotype pairs are ranked with event-count priors.
-For ONT, the caller learns a homopolymer length error model from sampled reference runs in the input reads and uses it to genotype homopolymer length changes.
-Output is a sorted VCF with GT, GQ, DP and AD.
+- Realign clipped Illumina read ends across one gap of up to 100 bases when supported by a 15-base seed
+- Collect pileup bases, left-normalized CIGAR indels and nearby combinations of mismatches and gaps in 100 kb tiles
+- Score compatible haplotypes per read with quality-aware banded affine alignment
+- Rank all diploid haplotype pairs with priors based on event counts
+- For ONT, genotype changes in homopolymer length with an error model learned from sampled reference runs
+- Write a sorted VCF with GT, GQ, DP and AD
 
 ## Design compared with established tools
 
